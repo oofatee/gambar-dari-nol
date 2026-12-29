@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Gambar dari nol</title>
+<meta name="claude:search" content="Kursus menggambar di Procreate untuk pemula total, berbahasa Indonesia. Berisi 24 latihan bergambar langkah demi langkah, catatan per latihan, dan lab style untuk meracik lalu menyimpan resep gaya gambar sendiri. Tampilannya kertas putih dengan garis pensil biru dan merah. Nama lain: learn to draw app, drawing course, style finder.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Shantell+Sans:wght@600;700&display=swap">
+<style>
+/* Biru + merah = pensil sketsa animator: biru garis bantu, merah garis yang sedang digambar. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#12202b);--ink:light-dark(#16222c,#eef4f8);--soft:light-dark(#4b5b68,#a9bac7);--field:light-dark(#b9dff2,#1d3f55);--line:light-dark(#c4d0d8,#3a4d5b);--red:light-dark(#c9251c,#ff8b80);--onred:light-dark(#fff,#2b0805)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Shantell Sans","Comic Sans MS",cursive;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,44px)}h2{font-size:26px}h3{font-size:19px}
+p{margin:0;max-width:66ch}
+button,textarea{font:inherit;color:inherit}
+button,a,label,summary{cursor:pointer}
+button{min-height:44px;padding:8px 18px;border:2px solid var(--ink);border-radius:8px;background:transparent;font-weight:700}
+button:hover{background:light-dark(#0001,#fff2)}button:active{transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.main{background:var(--red);border-color:var(--red);color:var(--onred)}button.main:hover{filter:brightness(1.1)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+header,main>section,footer{padding-inline:max(16px,calc((100% - 1200px)/2),4vw)}
+header{background:var(--field);display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;justify-content:space-between;padding-block:8px}
+header b{font:700 20px "Shantell Sans",cursive}
+nav{display:flex;gap:4px}
+nav a{color:inherit;text-decoration:none;padding:10px 12px;min-height:44px;border-bottom:3px solid transparent}
+nav a:hover{text-decoration:underline}nav a[aria-current]{border-color:var(--red);font-weight:700}
+#belajar{background:var(--field);padding-block:14px 36px}
+.top{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.meta{color:light-dark(#2b4557,#c3d7e4)}
+.play{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+.paper{background:#fff;border-radius:6px;display:block;width:100%;aspect-ratio:4/3}
+.dots{display:flex;gap:6px;margin-bottom:12px}
+.dots button{flex:1;min-height:44px;padding:0;border:0;border-radius:0;background:transparent;display:grid;align-items:center}
+.dots i{display:block;height:7px;border-radius:4px;background:light-dark(#fff,#3f6680)}.dots .on i{background:var(--red)}.dots button:hover i{height:11px}
+.say{display:grid;gap:14px}.say p{font-size:18px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.after{padding-block:32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.after ul{margin:10px 0 0;padding-left:22px}.after li{margin-bottom:6px}
+.rate{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+.rate button[aria-pressed=true],.opt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+textarea{display:block;width:100%;min-height:92px;margin-top:6px;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);font-size:17px}
+#materi,#style{padding-block:32px 48px}
+.phase{margin-top:36px;display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:16px 32px;border-top:3px solid var(--ink);padding-top:16px}
+.phase p{color:var(--soft);margin-top:8px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.cards a{color:inherit;text-decoration:none;display:block;line-height:1.3}
+.cards a:hover b{text-decoration:underline}
+.cards svg,.saved svg{background:#fff;border:1px solid var(--line);border-radius:6px;width:100%;display:block;margin-bottom:8px}
+.cards small{display:block;font-size:14px;color:var(--soft)}.cards .ulang{color:var(--red);font-weight:700}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;margin-top:22px;align-items:start}
+.lab>div:first-child{position:sticky;top:12px}
+#toy svg{display:block;width:100%;border-radius:6px;border:1px solid var(--line)}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;padding:0;margin-bottom:6px}
+.opt{display:flex;flex-wrap:wrap;gap:8px}.opt button{padding:6px 14px;border-width:1.5px;font-weight:400}
+.sw{display:inline-flex;vertical-align:-3px;margin-right:8px;border:1px solid #0005}.sw i{width:13px;height:18px}
+.recipe{margin-top:36px;background:var(--field);padding:24px;border-radius:6px}
+.recipe dl{display:grid;grid-template-columns:minmax(90px,max-content) minmax(0,1fr);gap:8px 20px;margin:14px 0 0}.recipe dt{font-weight:700}.recipe dd{margin:0}
+.saved{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px;margin-top:16px}
+.saved button{width:100%;margin-top:6px;padding:6px;border-width:1.5px;font-weight:400}
+footer{padding-block:20px;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+/* Garis merah muncul berurutan supaya arah dan urutan goresannya kelihatan. */
+.now [pathLength]{stroke-dasharray:1;animation:draw .7s ease-out both;animation-delay:calc(var(--i)*.35s)}
+@keyframes draw{from{stroke-dashoffset:1;opacity:0}5%{opacity:1}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.now [pathLength]{animation:none}}
+@media(max-width:860px){.play{grid-template-columns:minmax(0,1fr);gap:12px}.phase{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.after,.lab{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.lab>div:first-child{position:static}nav a{padding-inline:8px}}
+</style>
+</head>
+<body>
+<header><b>Gambar dari nol</b><nav aria-label="Utama"><a href="#belajar">Latihan</a><a href="#materi">Peta materi</a><a href="#style">Lab style</a></nav></header>
+<main>
+<section id="belajar">
+  <div class="top"><h1 id="title"></h1><p class="meta" id="meta"></p></div>
+  <div class="play">
+    <div id="stage"></div>
+    <div class="say">
+      <div><div class="dots" id="dots"></div><h2 id="stepT" tabindex="-1"></h2></div>
+      <p id="stepP"></p>
+      <div class="row"><button id="prev">Mundur</button><button id="next" class="main">Langkah berikutnya</button><button id="replay">Ulang garisnya</button></div>
+      <p class="meta">Merah: gambar sekarang. Biru: garis bantu, nanti disembunyiin.</p>
+    </div>
+  </div>
+</section>
+<section class="after" id="after">
+  <div><h3>Cek hasil lo sendiri</h3><ul id="checks"></ul></div>
+  <div><h3>Gimana rasanya?</h3><div class="rate" id="rate"></div>
+    <label for="note">Catatan buat diri sendiri</label><textarea id="note" placeholder="Misalnya: elipsnya masih penyok, coba lebih cepat"></textarea>
+    <div class="row" style="margin-top:14px"><button id="done" class="main">Tandai selesai</button><button id="go">Latihan berikutnya</button></div></div>
+</section>
+<section id="materi" hidden>
+  <h1>Peta materi</h1><p id="prog" style="margin-top:10px"></p><div id="phases"></div>
+</section>
+<section id="style" hidden>
+  <h1>Lab style</h1>
+  <p style="margin-top:10px">Style itu kumpulan pilihan yang lo ulang terus. Ganti satu pilihan, lihat kucingnya berubah, simpan yang bikin lo mikir "ini gua banget".</p>
+  <div class="lab">
+    <div><div id="toy"></div><div class="row" style="margin-top:12px"><button id="save" class="main">Simpan resep ini</button><button id="mix">Acak</button></div></div>
+    <div id="dials"></div>
+  </div>
+  <div class="recipe"><h2>Cara bikinnya di Procreate</h2><dl id="how"></dl></div>
+  <div style="margin-top:36px"><h2>Resep yang lo simpan</h2><p id="pattern" style="margin-top:8px"></p><div class="saved" id="saved"></div></div>
+</section>
+</main>
+<footer id="status" role="status">Menyiapkan penyimpanan...</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+// Pembantu gambar. Akhiran g = garis bantu biru. F = bidang warna.
+const p=(d,k='')=>`<path class="${k}" d="${d}"/>`, g=d=>p(d,'g');
+const c=(x,y,r,k='')=>`<circle class="${k}" cx="${x}" cy="${y}" r="${r}"/>`;
+const e=(x,y,a,b,k='')=>`<ellipse class="${k}" cx="${x}" cy="${y}" rx="${a}" ry="${b}"/>`;
+const F=(d,col)=>`<path data-f style="fill:${col};stroke:none" d="${d}"/>`;
+const dot=(x,y,r=5)=>`<circle data-f class="d" cx="${x}" cy="${y}" r="${r}"/>`;
+
+// Langkah: [judul, instruksi, gambar di atas, bidang warna di bawah garis]
+const APEL='M200 105C170 80 105 95 105 160C105 225 160 262 200 245C240 262 295 225 295 160C295 95 230 80 200 105Z';
+const KUBUS='M200 60L300 105V205L200 255L100 205V105Z';
+const L=[
+{f:0,t:'Kenalan sama kanvas',m:10,s:[
+ ['Bikin kanvas','Di galeri, ketuk tanda + lalu pilih Screen Size. Satu kanvas ini cukup buat semua latihan pertama.',p('M60 40H340Q352 40 352 52V248Q352 260 340 260H60Q48 260 48 248V52Q48 40 60 40Z')],
+ ['Coret bebas','Ketuk ikon kuas, buka set Pencils (atau Sketching di Classic Library), pilih satu pensil. Coret sesuka lo. Tekan pelan, lalu tekan kuat, lihat bedanya.',p('M85 190Q110 80 130 185T175 180T220 175T265 170T315 160')],
+ ['Batalin coretan','Ketuk layar pakai dua jari untuk undo, tiga jari untuk redo. Ini gestur yang paling sering lo pakai, jadi ulang sampai otomatis.',c(180,110,20)+c(240,95,20)+p('M160 78Q180 62 200 76M222 62Q242 48 262 62')],
+ ['Tambah layer','Ketuk ikon dua kotak di kanan atas, lalu +. Layer itu kayak plastik bening bertumpuk: sketsa di bawah, garis rapi di atas.',p('M270 205L305 190L340 205L305 220ZM270 222L305 237L340 222')]],
+ k:['Bisa undo tanpa mikir','Bisa bikin layer baru','Udah ngerasain beda tekanan pelan dan kuat']},
+{f:0,t:'Garis lurus yang yakin',m:15,s:[
+ ['Taruh dua titik','Bikin beberapa pasang titik berjauhan. Titik itu target, bukan hiasan.',[60,110,160,210,250].map(y=>dot(60,y)+dot(340,y)).join('')],
+ ['Latihan di udara','Gerakin tangan dari titik ke titik tanpa nyentuh layar, dua atau tiga kali. Gerak dari bahu, pergelangan diam.',p('M60 48Q200 20 340 48','g')],
+ ['Tarik sekali jadi','Sekarang turunin pensilnya dan tarik satu garis cepat. Meleset nggak apa-apa. Garis goyang datang dari gerakan yang terlalu pelan.',p('M60 60L340 60M60 110L340 110M60 160L340 160')],
+ ['Ganti arah','Coba diagonal. Putar kanvas pakai dua jari kalau sudutnya nggak enak.',p('M60 210L340 250M60 250L340 210')]],
+ k:['Garisnya mulus, walau nggak persis kena titik','Satu tarikan, bukan potongan kecil-kecil','Udah nyoba minimal 30 garis']},
+{f:0,t:'Lingkaran dan elips',m:15,s:[
+ ['Lingkaran hantu','Muter di atas layar dulu, lalu turunin pensil dan putar dua kali. Garis dobel boleh.',c(110,95,55)+c(113,97,53)],
+ ['Pas di kotak','Bikin kotak tipis, lalu lingkaran yang nyentuh keempat sisinya.',g('M235 40H345V150H235Z')+c(290,95,55)],
+ ['Elips dengan sumbu','Tarik garis tengah. Elipsnya harus seimbang di kiri dan kanan garis itu.',g('M110 175V285M20 230H200')+e(110,230,75,32)],
+ ['Elips makin gepeng','Bikin tiga elips bertumpuk, makin ke atas makin gepeng. Begini bibir gelas berubah kalau mata lo turun.',e(290,190,55,7)+e(290,225,55,15)+e(290,268,55,24)]],
+ k:['Ujung elips bulat, bukan lancip kayak mata','Kiri dan kanan sumbu seimbang','Lo bandingin sama QuickShape: tahan di akhir goresan, bentuknya jadi rapi']},
+{f:0,t:'Lengkung tebal tipis',m:15,s:[
+ ['Huruf C','Tarik lengkung C beberapa kali. Lihat titik akhirnya, bukan ujung pensil.',p('M95 45Q35 90 95 135M135 45Q75 90 135 135M175 45Q115 90 175 135')],
+ ['Huruf S','S itu dua C yang nyambung. Jangan berhenti di tengah.',p('M300 40C220 60 350 110 270 140M350 40C270 60 400 110 320 140')],
+ ['Mainkan tekanan','Mulai pelan, tekan di tengah, lepas pelan. Garis yang berubah tebal kelihatan hidup.',F('M50 205C120 165 180 175 240 205C180 190 120 185 50 205Z','#16222c')+F('M50 245C130 200 220 215 300 250C220 230 130 222 50 245Z','#16222c')],
+ ['Jadi daun','Dua lengkung bertemu, tambah satu tulang daun. Benda pertama lo.',p('M285 255C275 205 310 175 365 170C368 220 340 255 285 255ZM275 268C300 235 325 210 350 188')]],
+ k:['Lengkungnya nggak patah','Ada bagian tebal dan tipis dalam satu garis','Udah bikin satu halaman penuh daun']},
+{f:1,t:'Jamur dari dua bentuk',m:15,s:[
+ ['Cari bentuk besarnya','Topi jamur itu setengah elips. Pakai garis tipis, ini cuma rangka.',e(200,140,115,80,'g')+g('M85 140H315')],
+ ['Tambah batang','Kotak yang sedikit melebar ke bawah.',g('M165 150L155 255H245L235 150')],
+ ['Garis akhir','Layer baru. Kecilin opacity layer rangka, lalu tarik garis yang lo pilih di atasnya.',p('M85 145C85 90 130 60 200 60C270 60 315 90 315 145C315 165 260 170 200 170C140 170 85 165 85 145ZM168 169C168 205 150 225 155 245C165 262 235 262 245 245C250 225 232 205 232 169')],
+ ['Isi detail','Bintik ikut melengkung: bulat di tengah, gepeng di pinggir. Tambah rumput.',e(195,105,20,15)+e(135,118,12,14)+e(262,120,12,14)+p('M95 260Q100 240 92 225M105 260Q112 245 118 232M285 260Q290 240 300 228M298 260Q306 250 316 245')]],
+ k:['Rangka dan garis akhir beda layer','Bentuk besar dulu, detail terakhir','Bintik pinggir lebih gepeng dari yang tengah']},
+{f:1,t:'Cangkir',m:20,s:[
+ ['Kotak dan sumbu','Garis tengah vertikal, lalu kotak pembatas.',g('M185 40V270M105 80H265V245H105Z')],
+ ['Dua elips','Elips atas buat bibir. Elips bawah sedikit lebih bulat, karena dilihat lebih dari atas.',e(185,80,80,20,'g')+e(185,240,62,20,'g')],
+ ['Sambung sisinya','Garis kiri dan kanan nempel ke ujung elips. Di bawah, ambil lengkung depannya aja.',e(185,80,80,20)+p('M105 82C105 160 112 210 123 240C135 266 235 266 247 240C258 210 265 160 265 82')],
+ ['Pegangan dan isi','Pegangan itu dua huruf C. Tambah garis kopi di dalam bibir cangkir.',p('M264 110C320 95 335 190 254 205M262 128C300 120 308 178 258 187M112 88C140 72 230 72 258 88M170 45C160 35 180 28 170 15M200 45C190 35 210 28 200 15')]],
+ k:['Bagian bawah melengkung, bukan garis lurus','Kiri dan kanan simetris terhadap sumbu','Pegangan nempel di badan, nggak melayang']},
+{f:1,t:'Kubus tiga dimensi',m:20,s:[
+ ['Huruf Y','Mulai dari sudut yang paling dekat ke lo. Satu garis turun, dua garis miring ke atas.',p('M200 150V255M200 150L100 105M200 150L300 105')],
+ ['Sisi kiri dan kanan','Garis luar sejajar dengan garis tengah.',p('M100 105V205L200 255M300 105V205L200 255')],
+ ['Tutup atasnya','Dua garis terakhir sejajar dengan lengan Y di seberangnya.',p('M100 105L200 60L300 105')],
+ ['Jadi kado','Bagi tengah tiap sisi, lalu tambah pita. Satu kubus bisa jadi rumah, buku, atau kado.',p('M150 128V230M250 128V230M150 82L250 128M250 82L150 128M200 105C170 50 130 70 200 105C230 50 270 70 200 105')]],
+ k:['Garis vertikal semuanya tegak','Garis yang berhadapan kira-kira sejajar','Udah coba lima kubus dengan ukuran beda']},
+{f:1,t:'Tanaman di pot',m:20,s:[
+ ['Pot','Sama kayak cangkir: dua elips, dua sisi miring, tambah bibir tebal.',e(200,190,62,14)+p('M138 190V206C138 226 262 226 262 206V190M147 214L160 262C165 278 235 278 240 262L253 214')],
+ ['Arah batang','Lima garis lengkung dari satu titik. Cek siluetnya sebelum gambar daun.',g('M200 188C200 140 200 90 205 45M200 188C185 145 150 110 105 85M200 188C215 145 250 110 298 80M200 188C175 165 135 155 85 160M200 188C225 165 265 155 315 155')],
+ ['Daun depan','Gambar yang paling depan dulu. Dua lengkung per daun.',p('M200 188C170 140 175 80 205 45C235 80 230 140 200 188ZM200 188C185 165 135 135 85 160C115 188 165 195 200 188ZM200 188C215 165 265 130 315 155C285 188 235 195 200 188Z')],
+ ['Daun belakang','Daun belakang ketutup sebagian. Berhenti begitu garisnya nabrak daun depan.',p('M178 142C165 110 140 88 105 85C105 115 125 140 152 152M223 142C235 108 260 85 298 80C295 112 275 135 250 149M202 170V75')]],
+ k:['Daun ada yang numpuk, nggak berjejer','Semua batang ketemu di titik yang sama','Pot kelihatan bulat']},
+{f:2,t:'Bola yang kelihatan bulat',m:20,s:[
+ ['Tentuin arah cahaya','Gambar lingkaran. Panah kecil di kiri atas buat ngingetin cahaya datang dari mana.',c(200,140,85)+g('M60 30L110 70M110 70L92 68M110 70L107 52')],
+ ['Warna tengah','Isi satu warna sedang ke seluruh bola. Tarik warna dari pojok kanan atas ke dalam lingkaran (ColorDrop).','',F('M115 140A85 85 0 1 0 285 140A85 85 0 1 0 115 140Z','#8fb9cf')],
+ ['Sisi gelap','Bayangan bentuknya bulan sabit di sisi seberang cahaya, ngikutin lengkung bola.','',F('M262 82A85 85 0 1 1 128 185C185 215 265 180 262 82Z','#4b7f9b')],
+ ['Kilau dan bayangan jatuh','Satu titik terang di sisi cahaya. Bayangan di lantai bikin bolanya napak.','',F('M195 226C240 215 345 222 345 237C345 254 205 256 170 236Z','#c3ccd2')+F('M148 98C158 80 182 74 188 84C190 98 158 118 150 112Z','#fff')]],
+ k:['Cuma ada satu arah cahaya','Tepi bayangan melengkung ikut bentuk bola','Dari jauh tetap kelihatan bulat']},
+{f:2,t:'Tiga nilai: terang, sedang, gelap',m:20,s:[
+ ['Kubus lagi','Pakai kubus dari latihan 7. Bidang datar paling gampang buat belajar gelap terang.',p(KUBUS+'M200 150V255M200 150L100 105M200 150L300 105')],
+ ['Paling terang','Cahaya dari atas, jadi sisi atas paling terang.','',F('M200 60L300 105L200 150L100 105Z','#d7ebf5')],
+ ['Sedang','Sisi yang masih kena sedikit cahaya.','',F('M100 105L200 150V255L100 205Z','#86b3ca')],
+ ['Paling gelap','Sisi terakhir dan bayangan di lantai. Tes: jauhin iPad dan picingin mata. Tiga sisinya harus tetap kebedain.','',F('M300 205L375 235L260 282L200 255Z','#c3ccd2')+F('M200 150L300 105V205L200 255Z','#3c6c86')]],
+ k:['Tiga sisi jelas beda saat mata dipicingkan','Warna tiap sisi rata','Bayangan jatuh menjauhi cahaya']},
+{f:2,t:'Apel: warna dan bayangan',m:25,s:[
+ ['Garis apel','Bentuk hati yang dibikin gendut. Pastikan garisnya nutup, biar warna nggak bocor.',p(APEL+'M200 108C200 85 208 65 222 52M212 75C235 50 270 52 285 65C268 88 235 92 212 75')],
+ ['Warna dasar','Layer baru di bawah garis. ColorDrop butuh garis di layer yang sama, jadi ketuk layer garis lalu pilih Reference dulu.','',F(APEL,'#e2574c')+F('M212 75C235 50 270 52 285 65C268 88 235 92 212 75Z','#6fa650')],
+ ['Bayangan aman','Layer baru di atas warna, ketuk, pilih Clipping Mask. Sekarang bayangan nggak akan keluar dari apel.','',F('M275 108C300 135 300 185 270 222C245 252 218 252 200 245C170 258 135 240 118 205C190 235 265 200 275 108Z','#a8342f')],
+ ['Kilau','Satu bentuk terang di sisi cahaya. Berhenti di situ. Kebanyakan kilau bikin apel kelihatan plastik.','',F('M130 135C138 115 158 108 165 116C166 130 142 158 134 156Z','#f7b5ac')]],
+ k:['Garis, warna, dan bayangan beda layer','Bayangan nggak keluar garis','Warna bayangan bukan sekadar hitam']},
+{f:2,t:'Palet empat warna',m:20,s:[
+ ['Empat kotak','Gambar empat kotak di pojok kanvas. Lo cuma boleh pakai empat warna ini.',p('M40 30H85V75H40ZM95 30H140V75H95ZM150 30H195V75H150ZM205 30H250V75H205Z')],
+ ['Pilih warnanya','Satu gelap, satu terang, satu warna utama, satu kejutan buat bagian kecil.','',F('M40 30H85V75H40Z','#27384a')+F('M95 30H140V75H95Z','#f6e7cf')+F('M150 30H195V75H150Z','#4f9bb0')+F('M205 30H250V75H205Z','#ee6c4d')],
+ ['Gambar es krim','Bentuk gampang: segitiga dan awan.',p('M150 170L200 285L250 170ZM140 170C125 145 150 125 165 130C170 95 230 95 235 130C255 125 275 145 260 170Z')+c(200,95,11)],
+ ['Warnai','Warna utama dapat area paling luas. Warna kejutan paling kecil.',p('M170 170L215 250M230 170L185 250'),F('M150 170L200 285L250 170Z','#f6e7cf')+F('M140 170C125 145 150 125 165 130C170 95 230 95 235 130C255 125 275 145 260 170Z','#4f9bb0')+F('M189 95A11 11 0 1 0 211 95A11 11 0 1 0 189 95Z','#ee6c4d')]],
+ k:['Beneran cuma empat warna','Ada satu warna yang dominan','Udah coba palet kedua di gambar yang sama']},
+{f:3,t:'Perspektif satu titik',m:25,s:[
+ ['Horizon dan titik hilang','Garis mendatar setinggi mata lo, lalu satu titik di atasnya. Procreate juga punya bantuan: Actions, Canvas, Drawing Guide.',g('M20 130H380')+dot(200,130)],
+ ['Jalan','Dua garis dari bawah, dua-duanya menuju titik itu.',p('M80 285L196 134M320 285L204 134')],
+ ['Dinding bangunan','Garis atas dan bawah bangunan juga lari ke titik hilang. Garis tegak tetap tegak.',g('M20 25L200 130M20 235L200 130M380 45L200 130M380 225L200 130')+p('M40 37V223L120 177V83ZM360 54V215L285 174V90Z')],
+ ['Pintu dan tiang','Makin jauh makin kecil dan makin rapat.',p('M60 212V120L80 125V200M98 190V118L108 121V184M330 199V125L315 126V190M150 160V108M165 151V115M176 145V120M200 275V240M200 220V198M200 184V170')]],
+ k:['Semua garis miring ketemu di satu titik','Garis tegak benar-benar tegak','Benda jauh lebih kecil dan rapat']},
+{f:3,t:'Pohon dan awan',m:20,s:[
+ ['Massa dulu','Tiga gumpalan besar. Jangan gambar daun satu-satu.',c(150,105,48,'g')+c(215,80,55,'g')+c(255,130,42,'g')],
+ ['Batang','Lebar di bawah, bercabang masuk ke gumpalan.',p('M185 265C195 220 193 195 190 160M225 265C215 220 215 195 222 165M185 265C175 272 165 275 155 277M225 265C235 272 245 275 255 277')],
+ ['Tepi daun','Kelilingi gumpalan pakai lengkung pendek yang ukurannya acak.',p('M120 145C95 140 92 105 112 95C105 65 140 50 160 60C165 25 225 12 245 38C275 38 285 75 272 92C300 100 305 145 280 158C265 182 235 178 225 165C205 178 185 172 178 155C160 165 130 162 120 145Z')],
+ ['Isi dan awan','Beberapa lengkung di sisi bayangan aja. Awan: alas datar, atas bergumpal.',p('M225 145C240 155 258 148 262 135M240 110C252 115 262 108 264 98M185 130C195 138 208 135 212 125M25 80C15 65 32 52 45 58C50 38 80 40 83 58C98 55 102 75 90 80ZM315 65C308 52 322 45 332 50C338 35 362 38 363 52C378 52 380 65 370 65Z')]],
+ k:['Siluetnya nggak simetris','Detail cuma di sebagian tempat','Batang nyambung ke daun']},
+{f:3,t:'Gunung berlapis',m:25,s:[
+ ['Tiga garis punggung','Belakang, tengah, depan. Bentuknya jangan mirip satu sama lain.',p('M20 150L85 95L130 130L205 60L275 135L320 105L380 155M20 200C80 165 130 185 190 195C260 205 310 160 380 185M20 245C110 215 190 260 380 230')],
+ ['Paling jauh','Lapisan jauh paling pucat, mendekati warna langit.','',F('M20 20H380V280H20Z','#e3f1f8')+F('M20 150L85 95L130 130L205 60L275 135L320 105L380 155V280H20Z','#b4d3e2')],
+ ['Tengah','Satu tingkat lebih gelap.','',F('M20 200C80 165 130 185 190 195C260 205 310 160 380 185V280H20Z','#6c9fb6')],
+ ['Depan','Paling gelap dan paling detail. Beberapa pohon cemara kecil cukup.',p('M80 232V195M72 222L80 205L88 222M110 235V205M103 227L110 212L117 227M320 236V192M311 224L320 202L329 224'),F('M20 245C110 215 190 260 380 230V280H20Z','#2c5468')]],
+ k:['Jauh pucat, dekat gelap','Tiap lapisan di layer sendiri','Detail numpuk di depan aja']},
+{f:3,t:'Gambar dari benda asli',m:30,s:[
+ ['Pilih satu benda','Ambil teko atau botol di dekat lo, atau foto dan buka lewat Actions, Canvas, Reference. Ukur dulu: tingginya berapa kali lebarnya?',g('M95 70H305V250H95ZM200 70V250M95 160H305')],
+ ['Siluet','Gambar garis luarnya aja, pakai garis lurus pendek. Mata di benda, bukan di kanvas.',g('M165 95L235 95L272 135L280 190L250 240H150L120 190L128 135Z')],
+ ['Cek ruang kosong','Lihat bentuk lubang di antara pegangan dan badan. Kalau bentuk kosongnya benar, bendanya ikut benar.',p('M130 135C80 110 65 200 124 205M128 150C98 140 92 190 121 192M276 165C305 160 300 120 330 108L340 118C322 135 325 185 280 195')],
+ ['Haluskan','Baru sekarang garis lengkung dan detail.',p('M165 95C130 110 118 150 120 190C122 220 135 240 150 243H250C265 240 278 220 280 190C282 150 270 110 235 95M160 95C160 86 240 86 240 95C240 103 160 103 160 95M168 90C172 72 228 72 232 90M150 243C165 252 235 252 250 243')+c(200,68,8)]],
+ k:['Lebih banyak lihat benda daripada kanvas','Perbandingan tinggi dan lebar mendekati','Udah flip kanvas buat nyari yang miring']},
+{f:4,t:'Wajah: letak semuanya',m:25,s:[
+ ['Telur dan garis tengah','Bentuk telur, garis tegak di tengah, garis mata tepat di setengah tinggi kepala. Pemula biasanya naruh mata kelewat atas.',g('M200 30C265 30 285 85 280 140C275 200 235 265 200 265C165 265 125 200 120 140C115 85 135 30 200 30ZM200 30V265M118 148H282')],
+ ['Hidung dan mulut','Hidung di tengah antara mata dan dagu. Mulut sedikit di atas tengah antara hidung dan dagu.',g('M150 206H250M165 231H235')],
+ ['Mata, hidung, mulut','Jarak antar mata kira-kira selebar satu mata.',p('M142 150C150 137 172 137 180 150C170 158 152 158 142 150ZM220 150C228 137 250 137 258 150C248 158 230 158 220 150ZM138 130C150 121 170 121 182 128M218 128C230 121 250 121 262 130M190 203C196 210 204 210 210 203M176 230C190 237 210 237 224 230')+dot(161,149,5)+dot(239,149,5)],
+ ['Garis wajah dan rambut','Rambut itu bentuk besar yang punya tebal di atas tengkorak, bukan helai demi helai.',p('M122 130C120 200 165 265 200 265C235 265 280 200 278 130M121 145C105 140 106 185 126 185M279 145C295 140 294 185 274 185M122 132C95 60 150 12 205 15C265 14 305 65 278 132C270 105 255 90 235 82C205 100 150 95 137 88C128 100 124 115 122 132')]],
+ k:['Mata di setengah tinggi kepala','Kiri dan kanan sejajar (cek pakai Flip Canvas)','Rambut lebih besar dari tengkorak']},
+{f:4,t:'Satu wajah, empat emosi',m:20,s:[
+ ['Senang','Empat lingkaran. Yang pertama: mata melengkung ke atas, mulut lebar.',c(110,80,58)+c(290,80,58)+c(110,215,58)+c(290,215,58)+p('M82 70Q91 58 100 70M120 70Q129 58 138 70M82 92Q110 128 138 92Z')],
+ ['Marah','Alis turun ke tengah. Alis ngasih efek lebih besar daripada mulut.',p('M255 52L281 66M325 52L299 66M268 112Q290 96 312 112')+dot(272,76)+dot(308,76)],
+ ['Sedih','Ujung alis yang dekat hidung naik. Mulut kecil melengkung turun.',p('M78 200L98 187M142 200L122 187M95 246Q110 233 125 246')+dot(92,212)+dot(128,212)],
+ ['Kaget','Semua membulat dan menjauh. Sekarang bikin emosi kelima tanpa contoh.',p('M258 182Q268 170 278 180M302 180Q312 170 322 182')+c(270,203,9)+c(310,203,9)+e(290,243,10,14)]],
+ k:['Emosinya ketebak sama orang lain','Alis beda di tiap wajah','Ada satu emosi buatan lo sendiri']},
+{f:4,t:'Kucing duduk',m:25,s:[
+ ['Dua bentuk','Kepala oval melebar, badan bentuk pir.',e(200,95,62,50,'g')+g('M200 125C245 135 275 200 265 262H135C125 200 155 135 200 125Z')],
+ ['Telinga dan ekor','Telinga segitiga di pojok kepala. Ekor satu lengkung S yang tebal.',p('M147 72L145 22L185 48M253 72L255 22L215 48M263 235C310 245 335 205 312 170C305 155 325 145 332 160C352 205 325 268 262 262')],
+ ['Garis badan','Sambung semua. Biarin garis hilang di tempat yang ketutup.',p('M147 72C130 105 150 143 200 145C250 143 270 105 253 72M185 48C195 45 205 45 215 48M158 137C135 175 128 225 138 262H262C272 225 265 175 242 137')],
+ ['Muka dan kaki','Mata rendah dan berjauhan bikin imut. Dua garis pendek udah cukup jadi kaki depan.',dot(172,100,6)+dot(228,100,6)+p('M193 112H207L200 120ZM200 120Q192 132 182 126M200 120Q208 132 218 126M135 105L95 98M137 116L97 122M265 105L305 98M263 116L303 122M180 262V205M220 262V205M180 262Q190 250 200 262Q210 250 220 262')]],
+ k:['Siluetnya langsung kebaca kucing','Ekor nyambung ke badan','Udah coba satu pose lain, misalnya tidur']},
+{f:4,t:'Badan yang bergerak',m:25,s:[
+ ['Garis aksi','Satu lengkung dari kepala ke kaki. Ini energi posenya.',g('M225 25C190 100 185 170 120 275')],
+ ['Kepala, dada, pinggul','Tiga bentuk di sepanjang garis. Dada dan pinggul miring berlawanan.',c(222,48,24)+e(200,115,34,42)+e(180,178,28,20)],
+ ['Tangan dan kaki','Garis dulu, titik di sendi. Tinggi orang dewasa kira-kira tujuh sampai delapan kepala.',g('M178 95L130 125L150 165M226 92L275 110L300 70M168 188L150 230L95 262M194 188L245 215L240 275')+dot(130,125)+dot(275,110)+dot(150,230)+dot(245,215)],
+ ['Beri tebal','Bungkus garis tadi jadi tabung. Bikin sepuluh pose, masing-masing dua menit. Cepat lebih penting dari rapi.',p('M180 82C155 95 125 110 118 124C120 140 138 155 145 170M160 163C152 150 145 138 144 130L176 112M224 78C245 88 262 97 270 98L290 64M308 74C300 95 290 120 278 122C260 120 240 112 230 108M160 180C148 200 140 215 138 225L88 252M98 272C125 260 155 245 162 235L180 200M205 182C225 190 252 200 256 212L252 278M230 276L232 224L190 200')]],
+ k:['Garis aksinya masih kerasa','Pose kebaca dari siluet','Udah bikin sepuluh pose cepat']},
+{f:5,t:'Satu benda, empat cara',m:30,s:[
+ ['Rapi dan tipis','Gambar cangkir yang sama empat kali. Pertama: garis tipis, bersih, tanpa warna.',e(110,45,38,9)+p('M72 46C72 85 80 115 90 122H130C140 115 148 85 148 46M148 60C175 58 172 95 143 98')],
+ ['Tebal dan bulat','Garis tebal, semua sudut dibikin gemuk.','<g style="stroke-width:9">'+p('M245 42H335C345 95 335 125 320 125H262C245 125 235 95 245 42ZM336 60C372 55 368 105 330 102')+'</g>'],
+ ['Tanpa garis','Cuma bidang warna. Bentuknya ditentuin sama terang dan gelap.',F('M72 185H148C148 230 140 262 130 265H90C80 262 72 230 72 185Z','#4f9bb0')+F('M120 185H148C148 230 140 262 130 265H108C120 240 124 210 120 185Z','#2f6d80')+F('M147 200C180 196 178 245 140 242V232C165 234 166 208 147 210Z','#2f6d80')+F('M72 185A38 8 0 1 1 148 185A38 8 0 1 1 72 185Z','#f6e7cf')],
+ ['Kasar dan bertekstur','Garis dobel, arsiran, sengaja nggak rapi. Mana yang paling asyik dibuat? Catat di bawah.',p('M250 183L332 186L322 264L262 266ZM252 187L330 182L325 262L258 263M332 200L356 205L352 240L326 243M300 188L272 262M312 188L284 262M324 188L296 262M330 205L308 262')]],
+ k:['Empat versi benar-benar beda','Lo tahu mana yang paling enak dibuat','Lo tahu mana yang paling enak dilihat']},
+{f:5,t:'Bedah ilustrator favorit',m:40,s:[
+ ['Kumpulin tiga','Pilih tiga ilustrator yang bikin lo iri. Simpan satu gambar dari masing-masing buat bahan belajar pribadi.',p('M35 50H135V175H35ZM150 50H250V175H150ZM265 50H365V175H265Z')],
+ ['Catat pilihannya','Di bawah tiap gambar, tulis: tebal garis, bentuk, jumlah warna, cara bayangan.',p('M35 195H135M35 212H110M150 195H250M150 212H220M265 195H365M265 212H335')],
+ ['Tiru satu bagian','Tiru bagian kecil dari tiap gambar buat ngerti caranya. Ini latihan. Kalau diunggah, tulis nama aslinya dan jangan diaku karya sendiri.',c(85,110,30)+p('M165 160L200 75L235 160ZM280 150Q315 60 350 150')],
+ ['Ambil satu dari masing-masing','Garis dari yang pertama, bentuk dari yang kedua, warna dari yang ketiga. Gabungannya udah bukan punya mereka lagi.',p('M85 225L175 262M200 225V255M315 225L225 262')+c(200,272,16)]],
+ k:['Ada catatan buat tiga ilustrator','Tahu satu hal yang mau diambil dari tiap orang','Nggak nyalin utuh satu orang']},
+{f:5,t:'Racik resep style',m:30,s:[
+ ['Buka Lab style','Buka tab Lab style di atas. Ganti satu pilihan tiap kali dan perhatiin mana yang bikin lo berhenti.',p('M40 60H190M40 110H190M40 160H190M40 210H190')+c(80,60,10)+c(150,110,10)+c(60,160,10)+c(120,210,10)],
+ ['Simpan minimal tiga','Simpan setiap kali lo suka, jangan dipikir lama. Aplikasi bakal nunjukin pilihan yang berulang.',p('M225 40H290V105H225ZM305 40H370V105H305ZM225 120H290V185H225Z')],
+ ['Tes di tiga gambar','Pakai satu resep buat apel, pohon, dan kucing. Style baru kerasa kalau dipakai di benda yang beda-beda.',c(257,72,18)+p('M337 95V75M320 75A17 17 0 1 1 354 75ZM240 172V145L248 152H266L274 145V172Z')],
+ ['Tulis tiga aturan','Contoh: garis selalu tebal, cuma empat warna, kepala selalu besar. Tulis versi lo di catatan.',p('M225 215H370M225 238H350M225 261H365')]],
+ k:['Ada minimal tiga resep tersimpan','Satu resep udah dites di tiga gambar','Tiga aturan tertulis di catatan']},
+{f:5,t:'Karya pertama lo',m:60,s:[
+ ['Tiga sketsa jempol','Tiga kotak kecil, tiga ide susunan, dua menit per kotak. Pilih yang paling jelas.',g('M25 25H375V275H25Z')+g('M25 200H375M250 25V275')],
+ ['Susun yang besar','Taruh tokoh di sepertiga bidang, bukan persis di tengah. Bentuk besar dulu.',p('M25 205C120 185 260 215 375 195M215 208C205 170 215 140 250 138C285 140 295 170 285 206M222 130C212 105 215 90 220 72L238 90H262L280 72C285 90 288 105 278 130C265 145 235 145 222 130Z')],
+ ['Warnai pakai resep lo','Pakai palet, tebal garis, dan cara bayangan dari resep style. Kalau ragu, balik ke tiga aturan lo.',p('M283 195C310 195 318 170 305 155')+dot(240,112,4)+dot(261,112,4),F('M25 25H375V275H25Z','#27506a')+F('M25 205C120 185 260 215 375 195V275H25Z','#16324a')+F('M65 85A32 32 0 1 0 129 85A32 32 0 1 0 65 85Z','#f6e7cf')+F('M215 208C205 170 215 140 250 138C285 140 295 170 285 206ZM222 130C212 105 215 90 220 72L238 90H262L280 72C285 90 288 105 278 130C265 145 235 145 222 130Z','#ee8a6a')],
+ ['Tanda tangan dan bandingin','Kasih tanda tangan. Lalu ulang latihan 5 dan taruh di sebelah jamur pertama lo. Di situ kelihatan seberapa jauh lo jalan.','<path style="stroke:#f6e7cf" d="M320 258C328 240 332 262 338 250C342 244 346 262 362 250"/>']],
+ k:['Selesai, bukan sempurna','Pakai tiga aturan yang lo tulis','Udah mutusin mau gambar apa berikutnya']}
+];
+const PH=[['Tangan dan alat','Biasain gestur Procreate dan garis yang nggak ragu.'],['Bentuk jadi benda','Semua benda ternyata kotak, bola, dan tabung.'],['Cahaya dan warna','Dari gambar datar jadi punya isi.'],['Ruang dan alam','Jauh, dekat, dan belajar melihat benda asli.'],['Karakter','Wajah, emosi, hewan, dan gerak badan.'],['Style lo sendiri','Bandingin, bedah, racik, lalu bikin karya.']];
+const INK='#16222c',RED='#d3281e',BLUE='#8cc4e0';
+L.forEach((l,i)=>l.id='L'+String(i+1).padStart(2,'0'));
+console.assert(L.length===24&&L.every(l=>l.s.length===4&&l.k.length===3&&PH[l.f]),'data latihan nggak lengkap');
+
+function art(l,n,thumb){
+  const last=thumb||n<0, st=l.s.slice(0,last?4:n+1);
+  const lay=(i,k)=>{const now=!last&&i===n, s=st[i][k]||'';return `<g class="${now?'now':'old'}" style="--s:${now?RED:INK};--g:${now?RED:BLUE}">${s}</g>`};
+  return `<svg viewBox="0 0 400 300" class="paper art" ${thumb?'aria-hidden="true"':`role="img" aria-label="${esc(l.t+', langkah '+(n+1)+': '+l.s[n][0])}"`} fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="${thumb?4:3.2}">${st.map((_,i)=>lay(i,3)).join('')}${st.map((_,i)=>lay(i,2)).join('')}</svg>`;
+}
+document.head.insertAdjacentHTML('beforeend','<style>.art path,.art circle,.art ellipse{stroke:var(--s)}.art .g{stroke:var(--g)}.cards .art .g{display:none}.art .d{fill:var(--s);stroke:none}</style>');
+
+/* ---------- Penyimpanan: lokal dulu, lalu disamakan dengan akun ---------- */
+const KEY='dari-nol-1';
+let data={},pos={},col=null,db=null,base='';
+try{data=JSON.parse(localStorage.getItem(KEY))||{};pos=JSON.parse(localStorage.getItem(KEY+'-pos'))||{}}catch{}
+const local=()=>{try{localStorage.setItem(KEY,JSON.stringify(data));return true}catch{return false}};
+const merge=(a,b)=>{const o={...a};for(const k in b)if(!o[k]||(b[k].at||0)>(o[k].at||0))o[k]=b[k];return o};
+{const m=merge({x:{at:2,v:'baru'}},{x:{at:1,v:'lama'},y:{at:1}});console.assert(m.x.v==='baru'&&m.y,'merge salah')}
+const say=t=>{$('status').textContent=t};
+const queue={};
+async function push(id){
+  if(!db)return;
+  if(queue[id]){queue[id]=2;return}
+  queue[id]=1;
+  try{await db.doc(base+'/'+id).set(data[id]);say('Progres tersimpan di akun lo.')}
+  catch{say('Belum bisa nyimpen ke akun. Progres aman di perangkat ini, dicoba lagi saat halaman dibuka.')}
+  const again=queue[id]===2;delete queue[id];if(again)push(id);
+}
+function put(id,v){data[id]={...data[id],...v,at:Date.now()};const ok=local();if(!db)say(ok?'Tersimpan di perangkat ini.':'Browser ini menolak penyimpanan. Progres hilang kalau halaman ditutup.');push(id)}
+async function connect(){
+  const offline=()=>say('Progres tersimpan di perangkat ini aja.');
+  const t=setTimeout(offline,10000);
+  try{
+    const [d,u]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]);
+    const id=d&&u&&await u.id();
+    if(!id){clearTimeout(t);return offline()}
+    base='data/users/'+id;let first=true;
+    d.collection(base).onSnapshot(s=>{
+      clearTimeout(t);
+      const srv={};s.docs.forEach(x=>srv[x.id]=x.data());
+      const before=JSON.stringify(data);data=merge(data,srv);local();
+      if(first&&!s.metadata?.fromCache){first=false;db=d;say('Progres tersimpan di akun lo.');for(const k in data)if((data[k].at||0)>(srv[k]?.at||0))push(k)}
+      if(JSON.stringify(data)!==before)refresh();
+    },()=>{clearTimeout(t);db=null;offline()});
+  }catch{clearTimeout(t);offline()}
+}
+
+/* ---------- Latihan ---------- */
+let nt=0;
+const isDone=l=>!!data[l.id]?.done;
+let cur=Math.max(0,L.findIndex(l=>l.id===pos.id)),step=Math.min(3,Math.max(0,pos.step|0));
+if(!pos.id)cur=Math.max(0,L.findIndex(l=>!isDone(l)));
+const RATE=[['susah','Masih susah'],['lumayan','Lumayan'],['enak','Udah enak']];
+function drawStep(focus){
+  const l=L[cur],s=l.s[step];
+  $('stage').innerHTML=art(l,step);
+  let i=0;$('stage').querySelectorAll('.now path:not([data-f]),.now circle:not([data-f]),.now ellipse').forEach(x=>{x.setAttribute('pathLength',1);x.style.setProperty('--i',i++)});
+  $('dots').innerHTML=l.s.map((x,n)=>`<button class="${n<=step?'on':''}" data-n="${n}" aria-label="Langkah ${n+1}: ${esc(x[0])}" ${n===step?'aria-current="step"':''}><i></i></button>`).join('');
+  $('stepT').textContent=s[0];$('stepP').textContent=s[1];
+  $('prev').disabled=step===0;$('next').textContent=step<3?'Langkah berikutnya':'Cek hasil gua';
+  try{localStorage.setItem(KEY+'-pos',JSON.stringify({id:l.id,step}))}catch{}
+  if(focus)$('stepT').focus({preventScroll:true});
+}
+function drawState(){
+  const l=L[cur],d=data[l.id]||{};
+  $('rate').innerHTML=RATE.map(([k,t])=>`<button data-r="${k}" aria-pressed="${d.rate===k}">${t}</button>`).join('');
+  if(!nt&&document.activeElement!==$('note'))$('note').value=d.note||'';
+  $('done').textContent=d.done?'Batalin tanda selesai':'Tandai selesai';$('done').className=d.done?'':'main';$('go').className=d.done?'main':'';
+  $('go').hidden=cur===L.length-1;
+}
+function drawLesson(){
+  const l=L[cur];
+  $('title').textContent=l.t;$('meta').textContent=`Latihan ${cur+1} dari ${L.length}, sekitar ${l.m} menit`;
+  $('checks').innerHTML=l.k.map(x=>`<li>${esc(x)}</li>`).join('');
+  drawStep();drawState();
+}
+function open(i,s=0){flush();cur=i;step=s;drawLesson()}
+$('dots').onclick=x=>{const b=x.target.closest('button');if(b){step=+b.dataset.n;drawStep(true)}};
+$('prev').onclick=()=>{step--;drawStep(true)};
+$('next').onclick=()=>{if(step<3){step++;drawStep(true)}else $('after').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('replay').onclick=()=>drawStep();
+$('rate').onclick=x=>{const b=x.target.closest('button');if(b){const r=b.dataset.r;put(L[cur].id,{rate:r});drawState();$('rate').querySelector(`[data-r=${r}]`).focus()}};
+function flush(){if(!nt)return;clearTimeout(nt);nt=0;put(L[cur].id,{note:$('note').value})}
+$('note').oninput=()=>{clearTimeout(nt);nt=setTimeout(flush,600)};$('note').onblur=flush;addEventListener('pagehide',flush);
+$('done').onclick=()=>{put(L[cur].id,{done:isDone(L[cur])?0:Date.now()});drawState()};
+$('go').onclick=()=>{location.hash=L[cur+1].id};
+
+/* ---------- Peta materi ---------- */
+function drawMap(){
+  const n=L.filter(isDone).length,u=L.filter(l=>data[l.id]?.rate==='susah');
+  $('prog').textContent=`${n} dari ${L.length} latihan selesai.`+(u.length?` ${u.length} masih susah. Pakai salah satunya buat pemanasan sebelum materi baru.`:' Urutannya disaranin, tapi semua bebas dibuka.');
+  $('phases').innerHTML=PH.map(([t,d],f)=>`<div class="phase"><div><h2>${t}</h2><p>${d}</p></div><div class="cards">${L.map((l,i)=>l.f!==f?'':`<a href="#${l.id}">${art(l,-1,true)}<b>${i+1}. ${esc(l.t)}</b><small>${isDone(l)?'Selesai':l.m+' menit'}</small>${data[l.id]?.rate==='susah'?'<small class="ulang">Perlu diulang</small>':''}</a>`).join('')}</div></div>`).join('');
+}
+
+/* ---------- Lab style ---------- */
+// [kunci, nama, [[pilihan, cara di Procreate], ...]]
+const D=[
+['garis','Tebal garis',[['Tanpa garis','Bikin sketsa, warnai di layer bawahnya, lalu sembunyiin layer sketsa.'],['Tipis','Kuas dari set Pens atau Inks, ukuran kecil. Pakai satu ukuran dari awal sampai akhir.'],['Sedang','Kuas dari set Inks yang peka tekanan, ukuran sedang.'],['Tebal','Kuas dari set Inks atau Markers, ukuran besar. Kurangi detail kecil.']]],
+['rasa','Rasa garis',[['Rapi','Naikin StreamLine di pengaturan kuas supaya garis lebih stabil.'],['Goyang','Matiin StreamLine dan tarik garis sekali. Jangan dibenerin.'],['Kasar','Pakai kuas pensil atau arang yang teksturnya kelihatan.']]],
+['bentuk','Bentuk',[['Bulat','Mulai semua sketsa dari lingkaran. Hindari sudut.'],['Kotak','Mulai dari kotak, lalu tumpulin sudutnya.'],['Runcing','Mulai dari segitiga dan belah ketupat. Ujung dibiarin lancip.']]],
+['bayang','Bayangan',[['Datar','Nggak pakai bayangan. Pisahin bentuk pakai beda warna.'],['Dua nada','Layer Clipping Mask di atas warna dasar, satu warna gelap, tepi tajam.'],['Lembut','Clipping Mask, lalu kuas lembut dari set Airbrushing dengan opacity rendah.'],['Arsir','Clipping Mask, lalu garis sejajar pakai kuas pensil.'],['Titik','Clipping Mask, lalu titik-titik. Rapat di gelap, renggang di terang.']]],
+['warna','Warna',[['Laut',['#cfe9f1','#3f8fa8','#255f74','#12303d','#ee6c4d']],['Permen',['#ffe3ea','#f58fa8','#c9577a','#4a1f3d','#3fb0ac']],['Kebun',['#eef3d2','#7fa34f','#4f7034','#24331c','#e5533d']],['Malam',['#22304f','#8f9fd0','#5d6ba3','#0d1428','#ffd166']],['Hitam putih',['#ffffff','#d9d9d9','#7d7d7d','#111111','#111111']],['Senja',['#ffd9a8','#e8743b','#a8412a','#3a1730','#5b3f8c']]].map(([n,c])=>[n,'Simpan warna ini di Palettes dan jangan ambil warna lain. Kodenya: '+[...new Set(c)].join(', ')+'.',c])],
+['kepala','Proporsi',[['Kepala kecil','Badan dominan. Kesannya anggun atau gagah.'],['Seimbang','Kepala dan badan mirip ukurannya.'],['Kepala besar','Kepala lebih lebar dari badan. Kesannya imut.']]]];
+const DEF={garis:2,rasa:0,bentuk:0,bayang:1,warna:0,kepala:2};
+let sty={...DEF},uid=0;
+try{sty={...DEF,...JSON.parse(localStorage.getItem(KEY+'-sty'))}}catch{}
+const clean=s=>Object.fromEntries(D.map(([k,,o])=>[k,o[s?.[k]]?s[k]:DEF[k]]));
+sty=clean(sty);
+// Superelips: n kecil jadi runcing, 2 jadi oval, besar jadi kotak.
+const blob=(x,y,a,b,n)=>'M'+Array.from({length:60},(_,i)=>{const t=i*Math.PI/30,q=v=>Math.sign(v)*Math.abs(v)**(2/n);return (x+a*q(Math.cos(t))).toFixed(1)+' '+(y+b*q(Math.sin(t))).toFixed(1)}).join('L')+'Z';
+function cat(s,label){
+  const id='k'+uid++,n=[2,4.5,1.35][s.bentuk],h=[.78,1,1.28][s.kepala],[bg,fur,dark,ink,pop]=D[4][2][s.warna][2],w=[0,2,4.5,9][s.garis];
+  const wide=s.bentuk===2?1.14:1,hx=66*h*wide,hy=52*h*wide,by=232,bh=70,cy=by-bh-hy*.62,X=160;
+  const ear=m=>{const a=X+m*hx*.82,b=X+m*hx*.22,ty=Math.max(26,cy-hy*1.42),y1=cy-hy*(s.bentuk===2?.2:.45),y2=cy-hy*(s.bentuk===2?.7:.88),tx=X+m*hx*.8;return s.bentuk===0?`M${a} ${y1}Q${tx+m*6} ${ty} ${tx-m*8} ${ty}Q${tx-m*20} ${ty} ${b} ${y2}Z`:s.bentuk===1?`M${a} ${y1}V${ty+6}H${b+m*6}V${y2}Z`:`M${a} ${y1}L${tx} ${ty-12}L${b} ${y2}Z`};
+  const tail=s.bentuk===0?'M222 272C285 280 290 215 262 190':s.bentuk===1?'M222 280H276V196':'M222 276L286 256L262 186';
+  const st=w?`stroke="${ink}" stroke-width="${w}"`:'stroke="none"',tw=22;
+  const part=(d,x,y,a,b,key)=>{
+    const lit=blob(x-a*.24,y-b*.2,a,b,n),sh=`M0 0H320V320H0Z${lit}`,k=s.bayang,cp=`${id}${key}`;
+    const fill=k===2?`url(#${cp}g)`:fur;
+    return `<clipPath id="${cp}"><path d="${d}"/></clipPath>${k===2?`<radialGradient id="${cp}g" cx=".32" cy=".28" r=".85"><stop offset=".25" stop-color="${fur}"/><stop offset="1" stop-color="${dark}"/></radialGradient>`:''}<path d="${d}" fill="${fill}"/>${[1,3,4].includes(k)?`<path d="${sh}" fill-rule="evenodd" clip-path="url(#${cp})" fill="${k===1?dark:`url(#${id}p)`}"/>`:''}<path d="${d}" fill="none" ${st}/>`};
+  const pat=s.bayang===3?`<pattern id="${id}p" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="7" fill="${dark}"/></pattern>`:s.bayang===4?`<pattern id="${id}p" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="4" cy="4" r="2.4" fill="${dark}"/></pattern>`:'';
+  const flt=s.rasa?`<filter id="${id}f" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="${s.rasa===1?.022:.16}" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="${s.rasa===1?15:7}" xChannelSelector="R" yChannelSelector="G"/></filter>`:'';
+  const ey=cy+hy*.12,ex=hx*.4,er=5+3*h,m=Math.max(2.5,w*.6);
+  const eye=x=>s.bentuk===1?`<rect x="${x-er}" y="${ey-er}" width="${er*2}" height="${er*2}" fill="${ink}"/>`:s.bentuk===2?`<path d="M${x-er*1.2} ${ey}L${x} ${ey-er*1.3}L${x+er*1.2} ${ey}L${x} ${ey+er*1.3}Z" fill="${ink}"/>`:`<circle cx="${x}" cy="${ey}" r="${er}" fill="${ink}"/>`;
+  return `<svg viewBox="0 0 320 320" ${label?`role="img" aria-label="${esc(label)}"`:'aria-hidden="true"'} stroke-linejoin="round" stroke-linecap="round"><defs>${pat}${flt}</defs><rect width="320" height="320" fill="${bg}"/><g ${flt?`filter="url(#${id}f)"`:''}><ellipse cx="172" cy="${by+bh-2}" rx="112" ry="10" fill="${ink}" opacity=".18"/>${w?`<path d="${tail}" fill="none" stroke="${ink}" stroke-width="${tw+w*2}"/>`:''}<path d="${tail}" fill="none" stroke="${s.bayang?dark:fur}" stroke-width="${tw}"/>${part(blob(X,by,68,bh,n),X,by,68,bh,'b')}<path d="${ear(-1)}" fill="${fur}" ${st}/><path d="${ear(1)}" fill="${s.bayang?dark:fur}" ${st}/>${part(blob(X,cy,hx,hy,n),X,cy,hx,hy,'h')}<path d="M${X-hx*.42} ${cy+hy*.86}Q${X} ${cy+hy*1.22} ${X+hx*.42} ${cy+hy*.86}" fill="none" stroke="${pop}" stroke-width="11"/>${eye(X-ex)}${eye(X+ex)}<path d="M${X-6} ${ey+er+3}H${X+6}L${X} ${ey+er+10}Z" fill="${pop}"/><path d="M${X-13} ${ey+er+14}Q${X-6} ${ey+er+20} ${X} ${ey+er+11}Q${X+6} ${ey+er+20} ${X+13} ${ey+er+14}" fill="none" stroke="${ink}" stroke-width="${m}"/></g></svg>`;
+}
+const words=s=>D.map(([k,,o])=>o[s[k]][0].toLowerCase()).join(', ');
+const recipes=()=>Object.entries(data).filter(([k,v])=>k[0]==='R'&&!v.gone&&v.sty).sort((a,b)=>b[1].made-a[1].made).map(([k,v])=>[k,clean(v.sty)]);
+function drawToy(){
+  $('toy').innerHTML=cat(sty,'Contoh kucing: '+words(sty));
+  $('dials').innerHTML=D.map(([k,t,o])=>`<fieldset><legend>${t}</legend><div class="opt">${o.map((x,i)=>`<button data-k="${k}" data-i="${i}" aria-pressed="${sty[k]===i}">${x[2]?`<span class="sw" aria-hidden="true">${x[2].map(c=>`<i style="background:${c}"></i>`).join('')}</span>`:''}${x[0]}</button>`).join('')}</div></fieldset>`).join('');
+  $('how').innerHTML=D.map(([k,t,o])=>`<dt>${t}</dt><dd>${o[sty[k]][1]}</dd>`).join('');
+  try{localStorage.setItem(KEY+'-sty',JSON.stringify(sty))}catch{}
+}
+function drawSaved(){
+  const r=recipes();
+  $('saved').innerHTML=r.map(([id,s],i)=>`<div>${cat(s,'Resep: '+words(s))}<button data-use="${id}">Pakai resep ${r.length-i}</button><button data-del="${id}" aria-label="Hapus resep ${r.length-i}">Hapus</button></div>`).join('');
+  if(r.length<3){$('pattern').textContent=r.length?`Baru ${r.length}. Simpan ${3-r.length} lagi, nanti kelihatan pilihan apa yang selalu lo ulang.`:'Belum ada. Simpan tiga resep, nanti kelihatan pilihan apa yang selalu lo ulang.';return}
+  const top=D.map(([k,t,o])=>{const n=o.map((_,i)=>r.filter(([,s])=>s[k]===i).length),m=Math.max(...n);return [m,t.toLowerCase(),o[n.indexOf(m)][0].toLowerCase()]}).filter(x=>x[0]>r.length/2).sort((a,b)=>b[0]-a[0]).slice(0,3);
+  $('pattern').textContent=top.length?`Dari ${r.length} resep, lo sering balik ke: ${top.map(x=>`${x[1]} ${x[2]} (${x[0]} kali)`).join(', ')}. Itu bibit style lo.`:`Dari ${r.length} resep belum ada pilihan yang dominan. Terus simpan yang lo suka.`;
+}
+$('dials').onclick=x=>{const b=x.target.closest('button');if(!b)return;const{k,i}=b.dataset;sty[k]=+i;drawToy();$('dials').querySelector(`[data-k=${k}][data-i="${i}"]`).focus({preventScroll:true})};
+$('mix').onclick=()=>{D.forEach(([k,,o])=>sty[k]=Math.floor(Math.random()*o.length));drawToy()};
+$('save').onclick=()=>{
+  if(recipes().some(([,s])=>D.every(([k])=>s[k]===sty[k]))){say('Resep ini udah ada di daftar.');$('save').textContent='Udah tersimpan'}
+  else{put('R'+Date.now().toString(36),{sty:{...sty},made:Date.now()});drawSaved();$('save').textContent='Tersimpan'}
+  setTimeout(()=>$('save').textContent='Simpan resep ini',1500)};
+$('saved').onclick=x=>{const b=x.target.closest('button');if(!b)return;const{use,del}=b.dataset;if(use){sty=clean(data[use].sty);drawToy();$('style').scrollIntoView()}else{put(del,{gone:true});drawSaved()}};
+
+/* ---------- Rute ---------- */
+function refresh(){drawState();if(!$('materi').hidden)drawMap();if(!$('style').hidden)drawSaved()}
+function route(){
+  const h=location.hash.slice(1),i=L.findIndex(l=>l.id===h),v=h==='materi'||h==='style'?h:'belajar';
+  if(i>=0&&i!==cur)open(i);
+  for(const x of['belajar','materi','style'])$(x).hidden=x!==v;
+  $('after').hidden=v!=='belajar';
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(v==='materi')drawMap();if(v==='style'){drawToy();drawSaved()}
+  scrollTo(0,0);
+}
+drawLesson();route();addEventListener('hashchange',route);addEventListener('load',()=>scrollTo(0,0));connect();
+}
+</script>
+</body>
+</html>
