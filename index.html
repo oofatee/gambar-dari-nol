@@ -26,7 +26,7 @@ button.main{background:var(--red);border-color:var(--red);color:var(--onred)}but
 header,main>section,footer{padding-inline:max(16px,calc((100% - 1200px)/2),4vw)}
 header{background:var(--field);display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;justify-content:space-between;padding-block:8px}
 header b{font:700 20px "Shantell Sans",cursive}
-nav{display:flex;gap:4px}
+nav{display:flex;flex-wrap:wrap;gap:4px}
 nav a{color:inherit;text-decoration:none;padding:10px 12px;min-height:44px;border-bottom:3px solid transparent}
 nav a:hover{text-decoration:underline}nav a[aria-current]{border-color:var(--red);font-weight:700}
 #belajar{background:var(--field);padding-block:14px 36px}
@@ -44,7 +44,14 @@ nav a:hover{text-decoration:underline}nav a[aria-current]{border-color:var(--red
 .rate{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
 .rate button[aria-pressed=true],.opt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 textarea{display:block;width:100%;min-height:92px;margin-top:6px;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);font-size:17px}
-#materi,#style{padding-block:32px 48px}
+#materi,#style,#galeri,#tantangan{padding-block:32px 48px}
+#main{background:var(--field);padding-block:24px 36px}#main .play{margin-top:18px}
+#board{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+.big{font:700 clamp(26px,4.4vw,40px)/1.2 "Shantell Sans",cursive;max-width:24ch;text-wrap:balance}
+#clock,#score{font:700 52px/1 "Shantell Sans",cursive;font-variant-numeric:tabular-nums}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+figure{margin:0}figure img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:6px}
+figcaption{margin-top:8px;line-height:1.35;overflow-wrap:anywhere}figcaption small{display:block;font-size:14px;color:var(--soft)}
 .phase{margin-top:36px;display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:16px 32px;border-top:3px solid var(--ink);padding-top:16px}
 .phase p{color:var(--soft);margin-top:8px}
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
@@ -72,7 +79,7 @@ footer{padding-block:20px;border-top:1px solid var(--line);color:var(--soft);fon
 </style>
 </head>
 <body>
-<header><b>Gambar dari nol</b><nav aria-label="Utama"><a href="#belajar">Latihan</a><a href="#materi">Peta materi</a><a href="#style">Lab style</a></nav></header>
+<header><b>Gambar dari nol</b><nav aria-label="Utama"><a href="#belajar">Latihan</a><a href="#main">Pemanasan</a><a href="#materi">Peta materi</a><a href="#style">Lab style</a><a href="#galeri">Galeri</a></nav></header>
 <main>
 <section id="belajar">
   <div class="top"><h1 id="title"></h1><p class="meta" id="meta"></p></div>
@@ -90,8 +97,38 @@ footer{padding-block:20px;border-top:1px solid var(--line);color:var(--soft);fon
   <div><h3>Cek hasil lo sendiri</h3><ul id="checks"></ul></div>
   <div><h3>Gimana rasanya?</h3><div class="rate" id="rate"></div>
     <label for="note">Catatan buat diri sendiri</label><textarea id="note" placeholder="Misalnya: elipsnya masih penyok, coba lebih cepat"></textarea>
-    <div class="row" style="margin-top:14px"><button id="done" class="main">Tandai selesai</button><button id="go">Latihan berikutnya</button></div></div>
+    <div class="row" style="margin-top:14px"><button id="done" class="main">Tandai selesai</button><button id="go">Latihan berikutnya</button><button id="snap">Simpan foto hasil</button></div></div>
 </section>
+<section id="main" hidden>
+  <h1>Pemanasan</h1>
+  <p style="margin-top:10px">Gambar langsung di kertas ini pakai Apple Pencil atau jari. Tiap goresan dapat nilai.</p>
+  <div class="play">
+    <svg id="board" class="paper" viewBox="0 0 400 300" role="img" aria-label="Kertas latihan" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></svg>
+    <div class="say">
+      <div class="opt" id="modes"><button data-m="garis">Garis lurus</button><button data-m="bulat">Lingkaran</button></div>
+      <div role="status"><div id="score"></div><p id="tip" style="margin-top:10px"></p></div>
+      <div class="row"><button id="fresh">Titik baru</button></div>
+      <p class="meta" id="record"></p>
+    </div>
+  </div>
+</section>
+<section id="tantangan" hidden>
+  <h2>Bingung mau gambar apa?</h2>
+  <p class="big" id="dare" style="margin-top:16px"></p><p id="rule" style="margin-top:12px"></p>
+  <div class="row" style="margin-top:18px"><button id="roll">Ganti tantangan</button><button id="dareSnap">Simpan foto hasil</button></div>
+  <div class="row" style="margin-top:28px"><span id="clock" role="timer">10:00</span><span class="row" id="mins"><button data-t="5">5 menit</button><button data-t="10">10 menit</button><button data-t="20">20 menit</button></span><button id="stop" hidden>Berhenti</button></div>
+  <p id="ring" role="status" style="margin-top:10px"></p>
+</section>
+<section id="galeri" hidden>
+  <h1>Galeri</h1>
+  <p style="margin-top:10px" id="galT"></p>
+  <div class="duo" id="duo"></div>
+  <div class="row" style="margin-top:20px"><button id="add" class="main">Tambah foto gambar</button></div>
+  <div class="saved" id="pics" style="margin-top:24px"></div>
+  <div class="recipe"><h2>Cadangan</h2><p style="margin-top:8px">Foto dan progres cuma ada di perangkat ini. Simpan cadangannya sesekali, terutama sebelum ganti iPad atau hapus data Safari.</p>
+    <div class="row" style="margin-top:14px"><button id="backup">Simpan cadangan</button><button id="restore">Buka cadangan</button></div><p id="bakT" role="status" style="margin-top:10px"></p></div>
+</section>
+<input type="file" id="file" accept="image/*" aria-label="Pilih foto gambar" hidden><input type="file" id="bak" accept=".json,application/json" aria-label="Pilih file cadangan" hidden>
 <section id="materi" hidden>
   <h1>Peta materi</h1><p id="prog" style="margin-top:10px"></p><div id="phases"></div>
 </section>
@@ -417,15 +454,162 @@ $('save').onclick=()=>{
   setTimeout(()=>$('save').textContent='Simpan resep ini',1500)};
 $('saved').onclick=x=>{const b=x.target.closest('button');if(!b)return;const{use,del}=b.dataset;if(use){sty=clean(data[use].sty);drawToy();$('style').scrollIntoView()}else{put(del,{gone:true});drawSaved()}};
 
+/* ---------- Pemanasan: nilai goresan ---------- */
+const hyp=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),avg=a=>a.reduce((x,y)=>x+y,0)/a.length,cap=x=>Math.round(Math.min(100,Math.max(0,x)));
+const len=q=>q.slice(1).reduce((s,x,i)=>s+hyp(x,q[i]),0);
+function rateLine(q,a,b){
+  const l=hyp(a,b),z=q[q.length-1];
+  const off=avg(q.map(x=>Math.abs((b[0]-a[0])*(x[1]-a[1])-(b[1]-a[1])*(x[0]-a[0]))/l))/l*1500+Math.max(0,len(q)/l-1.02)*100;
+  const miss=Math.min(hyp(q[0],a)+hyp(z,b),hyp(q[0],b)+hyp(z,a))/2/l*150,s=cap(100-off-miss);
+  return [s,s>=90?'Mulus dan kena sasaran.':off>miss?'Masih goyang atau melengkung. Gerakin dari bahu dan tarik sedikit lebih cepat.':'Garisnya udah lumayan, tapi meleset dari titik. Lihat titik tujuan, bukan ujung pensil.'];
+}
+function rateRound(q){
+  const X=q.map(x=>x[0]),Y=q.map(x=>x[1]),w=Math.max(...X)-Math.min(...X),h=Math.max(...Y)-Math.min(...Y),o=[Math.min(...X)+w/2,Math.min(...Y)+h/2],r=(w+h)/4;
+  let turn=0;q.slice(1).forEach((x,i)=>{const d=Math.atan2(x[1]-o[1],x[0]-o[0])-Math.atan2(q[i][1]-o[1],q[i][0]-o[0]);turn+=Math.atan2(Math.sin(d),Math.cos(d))});
+  const gap=Math.max(0,.97-Math.abs(turn)/2/Math.PI)*200,off=avg(q.map(x=>Math.abs(hyp(x,o)-r)))/r*600,s=cap(100-gap-off);
+  return [s,s>=90?'Bulat banget.':gap>15?'Belum nutup. Terusin sampai lewat titik mulai.':w>h*1.1?'Kelebaran. Dorong lebih jauh ke atas dan bawah.':h>w*1.1?'Ketinggian. Dorong lebih jauh ke kiri dan kanan.':'Ada bagian yang penyok. Muter dulu di udara, baru turunin pensil.',[...o,r]];
+}
+{const ring=(a,b,n=60)=>Array.from({length:n+1},(_,i)=>[200+a*Math.cos(i/30*Math.PI),150+b*Math.sin(i/30*Math.PI)]),A=[50,50],B=[350,250];
+console.assert(rateLine([B,[200,150],A],A,B)[0]===100&&rateLine([A,[200,190],B],A,B)[0]<60&&rateRound(ring(80,80))[0]>98&&rateRound(ring(80,50))[0]<50&&rateRound(ring(80,80,30))[0]<50,'nilai goresan salah')}
+const MODE={garis:'Tarik satu garis dari titik ke titik.',bulat:'Bikin satu lingkaran besar di mana aja.'};
+let mode='garis',ends,ink=null,pen=false;
+const newEnds=()=>{const y=()=>40+Math.random()*220;ends=[[40+Math.random()*50,y()],[310+Math.random()*50,y()]]};newEnds();
+const inkPath=q=>`<path stroke="${RED}" d="M${q.map(x=>x[0].toFixed(1)+' '+x[1].toFixed(1)).join('L')}"/>`;
+const target=()=>mode==='garis'?ends.map(x=>`<circle cx="${x[0]}" cy="${x[1]}" r="6" fill="${INK}"/>`).join(''):'';
+function drawWarm(){
+  $('board').innerHTML=target();$('score').textContent='';$('tip').textContent=MODE[mode];$('fresh').hidden=mode!=='garis';
+  $('modes').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));drawRecord();
+}
+function drawRecord(){
+  const d=data['W'+mode];
+  $('record').textContent=!d?.n?'Belum ada goresan di sini.':`${d.n} goresan, terbaik ${d.best}. `+(d.n<20?`Bikin ${20-d.n} lagi buat bandingin kemajuan lo.`:`10 pertama rata-rata ${Math.round(avg(d.first))}, 10 terakhir ${Math.round(avg(d.last))}.`);
+}
+const at=x=>{const r=$('board').getBoundingClientRect();return [(x.clientX-r.left)/r.width*400,(x.clientY-r.top)/r.height*300]};
+$('board').onpointerdown=x=>{
+  if(x.pointerType==='pen')pen=true;
+  // Setelah Pencil dipakai, sentuhan dianggap telapak tangan.
+  if(ink||x.button||pen&&x.pointerType==='touch')return;
+  $('board').setPointerCapture(x.pointerId);ink={id:x.pointerId,q:[at(x)]};
+};
+$('board').onpointermove=x=>{
+  if(x.pointerId!==ink?.id)return;
+  for(const y of x.getCoalescedEvents?.().length?x.getCoalescedEvents():[x]){const n=at(y);if(hyp(n,ink.q[ink.q.length-1])>=2)ink.q.push(n)}
+  $('board').innerHTML=target()+inkPath(ink.q);
+};
+$('board').onpointercancel=x=>{if(x.pointerId===ink?.id){ink=null;drawWarm()}};
+$('board').onpointerup=x=>{
+  if(x.pointerId!==ink?.id)return;
+  const q=ink.q;ink=null;
+  if(q.length<3||len(q)<100){$('board').innerHTML=target();$('score').textContent='';$('tip').textContent='Kependekan. Coba goresan yang lebih besar.';return}
+  const [s,t,o]=mode==='garis'?rateLine(q,...ends):rateRound(q);
+  $('board').innerHTML=(o?`<circle stroke="${BLUE}" cx="${o[0]}" cy="${o[1]}" r="${o[2]}"/>`:`<path stroke="${BLUE}" d="M${ends[0]}L${ends[1]}"/>`)+target()+inkPath(q);
+  $('score').textContent=s;$('tip').textContent=t;
+  const k='W'+mode,d=data[k]||{},f=d.first||[];
+  put(k,{n:(d.n||0)+1,best:Math.max(d.best||0,s),first:f.length<10?[...f,s]:f,last:[...(d.last||[]),s].slice(-10)});drawRecord();
+};
+$('modes').onclick=x=>{const b=x.target.closest('button');if(b){mode=b.dataset.m;drawWarm()}};
+$('fresh').onclick=()=>{newEnds();drawWarm()};
+
+/* ---------- Tantangan ---------- */
+const WHO=['Kucing','Robot','Jamur','Paus','Naga kecil','Kaktus','Hantu','Burung hantu','Siput','Astronot','Kodok','Teko'],
+DOING=['yang ketinggalan bus','jualan es krim','yang baru bangun tidur','naik sepeda roda tiga','kehujanan tanpa payung','yang takut gelap','lagi pindahan rumah','nyasar di bulan','yang jago masak','nungguin paket','mancing di awan','ulang tahun sendirian'],
+RULE=['Cuma boleh pakai tiga warna.','Tanpa garis, cuma bidang warna.','Jangan angkat pensil sampai garis luarnya selesai.','Semua bentuk dimulai dari kotak.','Semua bentuk dimulai dari lingkaran.','Sketsanya pakai tangan yang jarang lo pakai.','Nggak boleh undo.','Bikin kecil dulu tiga versi, lalu besarin yang paling lucu.'];
+const any=a=>a[Math.floor(Math.random()*a.length)];
+function roll(){
+  const old=$('dare').textContent,r=recipes();
+  do $('dare').textContent=any(WHO)+' '+any(DOING);while($('dare').textContent===old);
+  $('rule').textContent='Aturannya: '+(r.length&&Math.random()<.3?`pakai resep style lo (${words(any(r)[1])}).`:any(RULE));
+}
+let end=0,tick=0;
+const showClock=s=>$('clock').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function halt(t){clearInterval(tick);$('mins').hidden=false;$('stop').hidden=true;$('ring').textContent=t}
+function beat(){const s=Math.max(0,Math.ceil((end-Date.now())/1000));showClock(s);if(!s)halt('Waktunya habis. Taruh pensilnya, lalu simpan foto hasilnya, sejadinya.')}
+$('mins').onclick=x=>{const b=x.target.closest('button');if(!b)return;end=Date.now()+b.dataset.t*6e4;$('mins').hidden=true;$('stop').hidden=false;$('ring').textContent='';clearInterval(tick);tick=setInterval(beat,250);beat();$('stop').focus()};
+$('stop').onclick=()=>{halt('');showClock(600);$('mins').firstElementChild.focus()};
+$('roll').onclick=roll;roll();
+
+/* ---------- Galeri: foto di IndexedDB, nggak pernah keluar dari perangkat ---------- */
+const idb=new Promise((ok,no)=>{const r=indexedDB.open('dari-nol-foto',1);r.onupgradeneeded=()=>r.result.createObjectStore('f',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});idb.catch(()=>{});
+const pics=(m,fn)=>idb.then(d=>new Promise((ok,no)=>{const t=d.transaction('f',m),r=fn(t.objectStore('f'));t.oncomplete=()=>ok(r?.result);t.onerror=t.onabort=()=>no(t.error)}));
+let want=null;
+const pick=(t,b)=>{want={t,b};$('file').click()};
+const flash=(b,t)=>{b.dataset.o??=b.textContent;b.textContent=t;clearTimeout(b.tm);b.tm=setTimeout(()=>b.textContent=b.dataset.o,2500)};
+async function shrink(f){
+  const u=URL.createObjectURL(f);
+  try{const im=new Image();im.src=u;await im.decode();
+    const k=Math.min(1,1200/Math.max(im.naturalWidth,im.naturalHeight)),v=document.createElement('canvas');v.width=Math.max(1,Math.round(im.naturalWidth*k));v.height=Math.max(1,Math.round(im.naturalHeight*k));
+    const x=v.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,v.width,v.height);x.drawImage(im,0,0,v.width,v.height);return v.toDataURL('image/jpeg',.82)}
+  finally{URL.revokeObjectURL(u)}
+}
+$('file').onchange=async()=>{
+  const f=$('file').files[0],{t,b}=want||{};$('file').value='';if(!f)return;
+  let src;try{src=await shrink(f)}catch{return flash(b,'Foto nggak kebaca')}
+  try{await pics('readwrite',s=>s.put({id:Date.now(),t,src}))}catch{return flash(b,'Gagal, penyimpanan penuh atau ditolak')}
+  navigator.storage?.persist?.().catch(()=>{});
+  flash(b,'Masuk galeri');if(!$('galeri').hidden)drawPics();
+};
+$('snap').onclick=()=>pick(L[cur].t,$('snap'));$('dareSnap').onclick=()=>pick($('dare').textContent,$('dareSnap'));$('add').onclick=()=>pick('Gambar bebas',$('add'));
+const day=n=>new Date(n).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+const fig=(x,h='')=>`<figure><img src="${x.src}" width="400" height="400" alt="${esc(x.t)}"><figcaption>${h}${esc(x.t)}<small>${day(x.id)}</small></figcaption></figure>`;
+// Pasangan terbaik: judul sama dengan jarak waktu terjauh, kalau nggak ada pakai yang paling lama dan paling baru.
+function pair(a){
+  if(a.length<2)return[];
+  const by=Object.values(a.reduce((o,x)=>((o['_'+x.t]??=[]).push(x),o),{})).filter(g=>g.length>1&&g[0].t!=='Gambar bebas').map(g=>[g[0],g[g.length-1]]).sort((x,y)=>(y[1].id-y[0].id)-(x[1].id-x[0].id));
+  return by[0]||[a[0],a[a.length-1]];
+}
+console.assert(pair([{id:1,t:'a'},{id:2,t:'b'},{id:3,t:'b'},{id:4,t:'c'}]).map(x=>x.id).join()==='2,3','pasangan galeri salah');
+async function drawPics(){
+  let a;$('galT').textContent='Membuka galeri...';
+  // shortcut: semua foto dimuat sekaligus, pakai halaman kalau galerinya sampai ratusan.
+  try{a=await pics('readonly',s=>s.getAll())}catch{$('galT').textContent='Browser ini nggak ngizinin penyimpanan foto. Coba buka lewat Safari biasa, bukan mode privat.';$('add').disabled=true;return}
+  const d=pair(a);
+  $('galT').textContent=a.length>1?`${a.length} gambar. Ini jarak antara lo yang dulu dan lo yang sekarang.`:a.length?'Baru satu gambar. Tambah satu lagi, nanti keduanya dijejerin.':'Masih kosong. Ekspor gambar dari Procreate ke Foto (Actions, Share, JPEG), lalu tambahin di sini.';
+  $('duo').innerHTML=d.length?fig(d[0],'<b>Dulu: </b>')+fig(d[1],'<b>Sekarang: </b>'):'';
+  $('pics').innerHTML=a.reverse().map(x=>`<div>${fig(x)}<button data-x="${x.id}" aria-label="Hapus ${esc(x.t)}, ${day(x.id)}">Hapus</button></div>`).join('');
+}
+$('pics').onclick=async x=>{
+  const b=x.target.closest('button');if(!b)return;
+  if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Yakin hapus?';b.removeAttribute('aria-label');setTimeout(()=>{delete b.dataset.sure;b.textContent='Hapus'},3000);return}
+  try{await pics('readwrite',s=>s.delete(+b.dataset.x));drawPics()}catch{b.textContent='Gagal dihapus'}
+};
+const claudeDl=window.claude?.use?.('downloads').catch(()=>null);
+$('backup').onclick=async()=>{
+  flush();
+  try{
+    const a=await pics('readonly',s=>s.getAll()).catch(()=>[]),f=new File([JSON.stringify({app:KEY,data,foto:a})],'gambar-dari-nol-'+new Date().toISOString().slice(0,10)+'.json',{type:'application/json'});
+    const dl=await claudeDl;
+    if(dl)await dl.save({filename:f.name,data:await f.text()});
+    else if(navigator.canShare?.({files:[f]})&&matchMedia('(pointer:coarse)').matches)await navigator.share({files:[f]});
+    else{const l=document.createElement('a');l.href=URL.createObjectURL(f);l.download=f.name;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),6e4)}
+    $('bakT').textContent=`Cadangan dibuat, berisi ${a.length} foto. Pastikan filenya udah kesimpan di Files.`;
+  }catch(x){$('bakT').textContent=x.name==='AbortError'?'Cadangan belum disimpan.':'Cadangan gagal atau dibatalin. Coba lagi.'}
+};
+$('restore').onclick=()=>$('bak').click();
+// File cadangan bisa dari mana aja, jadi kunci dan isinya disaring sebelum dipakai.
+const okData=o=>Object.fromEntries(Object.entries(o||{}).filter(([k,v])=>/^(L\d\d|R[a-z0-9]+|W(garis|bulat))$/.test(k)&&v&&typeof v==='object'&&Number.isFinite(v.at)));
+const okPic=x=>Number.isFinite(x?.id)&&typeof x.t==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x.src);
+console.assert(Object.keys(okData({L01:{at:1},'R"><b>':{at:1},L02:{}})).join()==='L01'&&!okPic({id:1,t:'',src:'x" onerror="'}),'saringan cadangan bocor');
+$('bak').onchange=async()=>{
+  const f=$('bak').files[0];$('bak').value='';if(!f)return;
+  try{
+    const j=JSON.parse(await f.text());if(j.app!==KEY)throw 0;
+    const a=(j.foto||[]).filter(okPic).map(({id,t,src})=>({id,t,src}));
+    if(a.length)await pics('readwrite',s=>{a.forEach(x=>s.put(x))});
+    data=merge(data,okData(j.data));if(!local())throw 0;
+    for(const k in data)push(k);
+    refresh();$('bakT').textContent=`Cadangan dibuka: ${a.length} foto dan semua progres digabung.`;
+  }catch{$('bakT').textContent='File ini nggak bisa dibuka. Pilih file .json dari tombol Simpan cadangan.'}
+};
+
 /* ---------- Rute ---------- */
-function refresh(){drawState();if(!$('materi').hidden)drawMap();if(!$('style').hidden)drawSaved()}
+function refresh(){drawState();if(!$('materi').hidden)drawMap();if(!$('style').hidden)drawSaved();if(!$('main').hidden)drawRecord();if(!$('galeri').hidden)drawPics()}
 function route(){
-  const h=location.hash.slice(1),i=L.findIndex(l=>l.id===h),v=h==='materi'||h==='style'?h:'belajar';
+  const h=location.hash.slice(1),i=L.findIndex(l=>l.id===h),V=['belajar','main','materi','style','galeri'],v=V.includes(h)?h:'belajar';
   if(i>=0&&i!==cur)open(i);
-  for(const x of['belajar','materi','style'])$(x).hidden=x!==v;
-  $('after').hidden=v!=='belajar';
+  for(const x of V)$(x).hidden=x!==v;
+  $('after').hidden=v!=='belajar';$('tantangan').hidden=v!=='main';
   document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  if(v==='materi')drawMap();if(v==='style'){drawToy();drawSaved()}
+  if(v==='materi')drawMap();if(v==='style'){drawToy();drawSaved()}if(v==='main')drawWarm();if(v==='galeri')drawPics();
   scrollTo(0,0);
 }
 drawLesson();route();addEventListener('hashchange',route);addEventListener('load',()=>scrollTo(0,0));connect();
